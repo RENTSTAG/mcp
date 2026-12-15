@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.6.0
+
+Document five tools that ship with the hosted server release from rentstag-app PR 244: `bank_match_suggestions` (incoming bank payments not yet matched, with up to three likely charges each, the same list as the match inbox in Manage), `bank_transactions_match` (match one bank payment to one charge, or split it across up to 12 charges of one contract; needs `confirm: true` and cannot be undone), and `tasks_list`, `tasks_upsert` and `tasks_remove` for maintenance tasks. Skills: export lists unmatched bank payments and tasks, troubleshoot routes "rent shows unpaid but the tenant paid" to bank matching, import can load tasks. Bump plugin and server card to 1.6.0.
+
 ## 1.5.0
 
 Match the hosted server from rentstag-app (MCP clean-up). Skills no longer name three tools the hosted server stopped listing (`search_contract_financial_statement`, `get_contract_overview`, `list_contract_units`); statement questions go to `summaries_list` and `summaries_get`. Publish the `rentstag-leak-check-review` skill. Document every tool in the plugin README, the read-only and destructive hints the server now sends, and the new `confirm: true` on `lease_import_decide`. Import skill: signed lease PDFs go through `lease_import_request` and approval. `validate-plugin` checks that both manifests and `server.json` carry the same version. Bump plugin and server card to 1.5.0.

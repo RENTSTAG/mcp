@@ -56,6 +56,10 @@ For large spreadsheets or lease PDFs, `files_create_upload` mints a short-lived 
 
 To load one signed lease from a PDF, read its terms and send them with `lease_import_request`. Nothing is saved until the named approver approves it in Manage › Read contracts › To approve, or with `lease_import_decide` and `confirm: true` after they explicitly agree. The person who sent it cannot approve it. `lease_imports_list` shows what is waiting. To write a new Czech lease instead, use `lease_draft`.
 
+## Maintenance tasks
+
+To load repairs or jobs from the same file, add them after the units exist: `tasks_upsert` with `companyId`, `title` and `confirm: true`, plus `unitId` or `roomId` where the row names one. `dueDate` is `YYYY-MM-DD`. Check `tasks_list` first so a second run updates tasks instead of adding them twice. `tasks_remove` deletes one; to close a task, set its status to `resolved` or `cancelled` instead.
+
 ## Failure handling
 
 - Tool denied — quote the denial from session; suggest switching org or asking an admin to upgrade the role.

@@ -25,10 +25,12 @@ Produce a clear, read-only summary of the user’s portfolio in the active compa
 | Contracts | `contracts_list` |
 | Charges and payments (pass `contractId` for one lease) | `payments_list` |
 | Financial statements on a lease | `summaries_list`, then `summaries_get` |
+| Incoming bank payments not yet matched, with likely charges | `bank_match_suggestions` |
+| Maintenance tasks and repairs | `tasks_list` |
 
 Portfolio totals come from `metrics_get`. That is the same path as the Rentstag home screen. Do not invent occupancy or rent-per-m² by counting `units_list` rows.
 
-Do not call upsert, import, or statement write tools for export.
+Do not call upsert, import, match, or statement write tools for export.
 
 ## Output format
 
