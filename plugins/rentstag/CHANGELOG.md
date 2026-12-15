@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.6.0
+
+Skills and README: bank matching (`bank_match_suggestions`, `bank_transactions_match` and `bank_transactions_dismiss` with `confirm: true`) and maintenance tasks (`tasks_list`, `tasks_upsert`, `tasks_remove`). Plugin version 1.6.0.
+
 ## 1.5.0
 
 Skills: drop three tools the server no longer lists, add `rentstag-leak-check-review`, lease PDFs through approval (`lease_import_decide` needs `confirm: true`), every change to portfolio data needs an explicit yes. README: full tool list and read-only and destructive hints. Plugin version 1.5.0.

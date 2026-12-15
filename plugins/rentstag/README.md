@@ -47,6 +47,8 @@ What you see depends on your role: viewers read and analyse, members also write,
 | Start here | `session_get`, `schema_describe`, `suggest_tools` (pass the user's words; it ranks the tools that fit) |
 | Portfolio | `search`, `metrics_get`, `buildings_list`, `units_list`, `rooms_list`, `clients_list`, `contracts_list`, `payments_list`, `bank_accounts_list`, `bank_transactions_list`, and the matching `_upsert` and `_remove` tools |
 | Rent | `rent_setup_recurring`, `rent_update_recurring`, `rent_remove_recurring` |
+| Bank matching | `bank_match_suggestions` lists incoming bank payments not yet matched to rent, each with likely charges; `bank_transactions_match` matches one to one or more charges of a contract after you agree. No tool undoes a match. `bank_transactions_dismiss` sets aside a payment from an uploaded statement that is not rent, such as a refund |
+| Tasks | `tasks_list`, `tasks_upsert` and `tasks_remove` for repairs and jobs on a unit or room |
 | Import | `import_analyze`, `import_commit`, `files_create_upload` |
 | Leases | `lease_draft` writes a new Czech lease; `lease_import_request`, `lease_imports_list` and `lease_import_decide` load a signed lease PDF through approval |
 | Statements and PDFs | `summaries_list`, `summaries_get`, `summaries_create`, `summaries_update`, `summary_attachments_list`, `summary_attachments_remove`, `generate_document` |
@@ -54,7 +56,7 @@ What you see depends on your role: viewers read and analyse, members also write,
 | Law | `law_search`, `law_checklist` |
 | Organisations | `organizations_create`, `organizations_update` (admins) |
 
-Every tool tells your client whether it only reads, changes data or can delete it, so the client can ask you before a change. Every change to your portfolio also needs an explicit yes from you (`confirm: true`), including approving a lease with `lease_import_decide`.
+Every tool tells your client whether it only reads, changes data or can delete it, so the client can ask you before a change. Every change to your portfolio also needs an explicit yes from you (`confirm: true`), including matching or setting aside a bank payment and approving a lease with `lease_import_decide`.
 
 ## MCP Events
 
