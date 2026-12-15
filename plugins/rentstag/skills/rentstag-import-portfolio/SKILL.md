@@ -58,7 +58,7 @@ To load one signed lease from a PDF, read its terms and send them with `lease_im
 
 ## Maintenance tasks
 
-To load repairs or jobs from the same file, add them after the units exist: `tasks_upsert` with `companyId`, `title` and `confirm: true`, plus `unitId` or `roomId` where the row names one. `dueDate` is `YYYY-MM-DD`. Check `tasks_list` first so a second run updates tasks instead of adding them twice. `tasks_remove` deletes one; to close a task, set its status to `resolved` or `cancelled` instead.
+To load repairs or jobs from the same file, add them after the units exist: `tasks_upsert` with `companyId`, `title` and `confirm: true`, plus `unitId` or `roomId` where the row names one. `dueDate` is `YYYY-MM-DD`; a cost needs `currency`. Check `tasks_list` first so a second run updates tasks instead of adding them twice. `tasks_remove` deletes one; to close a task, set its status to `resolved` or `cancelled` instead.
 
 ## Failure handling
 
