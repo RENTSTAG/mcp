@@ -69,7 +69,7 @@ Streamable HTTP at `https://mcp.rentstag.com` plus every folder in [`plugins/ren
 
 ## What you can ask
 
-Occupancy, buildings, units, contracts, and rent in the signed-in organisation. Import a pasted spreadsheet. Export a read-only portfolio snapshot. On the hosted server, use `suggest_tools` when you are not sure which tool fits (see the troubleshoot skill).
+Occupancy, buildings, units, contracts, and rent in the signed-in organisation. Import a pasted spreadsheet or a signed lease PDF, write a new Czech lease, export a read-only portfolio snapshot, run a rent audit of what can still be claimed, and look up rent law. Use `suggest_tools` when you are not sure which tool fits (see the troubleshoot skill). The full tool list is in the [plugin README](plugins/rentstag/README.md#tools).
 
 Writes need an explicit yes. Viewers can read and analyse; members can commit.
 

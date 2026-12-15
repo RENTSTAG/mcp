@@ -38,6 +38,24 @@ Do not paste the MCP config by hand. The plugin adds this server:
 }
 ```
 
+## Tools
+
+What you see depends on your role: viewers read and analyse, members also write, organisation admins also see usage and history.
+
+| Area | Tools |
+| --- | --- |
+| Start here | `session_get`, `schema_describe`, `suggest_tools` (pass the user's words; it ranks the tools that fit) |
+| Portfolio | `search`, `metrics_get`, `buildings_list`, `units_list`, `rooms_list`, `clients_list`, `contracts_list`, `payments_list`, `bank_accounts_list`, `bank_transactions_list`, and the matching `_upsert` and `_remove` tools |
+| Rent | `rent_setup_recurring`, `rent_update_recurring`, `rent_remove_recurring` |
+| Import | `import_analyze`, `import_commit`, `files_create_upload` |
+| Leases | `lease_draft` writes a new Czech lease; `lease_import_request`, `lease_imports_list` and `lease_import_decide` load a signed lease PDF through approval |
+| Statements and PDFs | `summaries_list`, `summaries_get`, `summaries_create`, `summaries_update`, `summary_attachments_list`, `summary_attachments_remove`, `generate_document` |
+| Rent audit | `leak_check_summary`, `leak_check_findings`, `claim_evidence` |
+| Law | `law_search`, `law_checklist` |
+| Organisations | `organizations_create`, `organizations_update` (admins) |
+
+Every tool tells your client whether it only reads, changes data or can delete it, so the client can ask you before a change. Every change to your portfolio also needs an explicit yes from you (`confirm: true`), including approving a lease with `lease_import_decide`.
+
 ## MCP Events
 
 The hosted server exposes MCP Events when operators turn them on (`MCP_EVENTS_ENABLED=true` or the PostHog `mcp-events` flag; off by default). Landlords and agents subscribe with `events_subscribe` (or `events/subscribe` on clients that support MCP Events natively), list active subscriptions with `events_list`, and turn them off with `events_unsubscribe` or `events_unsubscribe_all`. Webhook delivery needs a callback URL and a `whsec_` secret; poll mode does not. ChatGPT, the Vercel AI SDK, and other MCP clients can receive portfolio webhooks through the same `https://mcp.rentstag.com` server — no second MCP URL.
@@ -63,6 +81,7 @@ Both are read-only and only listed for organisation admins.
 | `rentstag-import-portfolio` | Pasted spreadsheet / CSV / JSON into Manage |
 | `rentstag-export-portfolio` | Read-only snapshot of buildings, units, contracts, rent |
 | `rentstag-troubleshoot` | Tool failures, OAuth, occupancy or rent looking wrong |
+| `rentstag-leak-check-review` | Read-only rent audit for a lawyer: what can still be claimed and by when, with the evidence |
 
 ## Data
 

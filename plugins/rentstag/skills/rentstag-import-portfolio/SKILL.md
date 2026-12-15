@@ -52,6 +52,10 @@ Address and email are stored encrypted. Do not log raw addresses or emails in ch
 
 For large spreadsheets or lease PDFs, `files_create_upload` mints a short-lived upload URL. Prefer pasted or inline data for small imports.
 
+## Lease PDFs
+
+To load one signed lease from a PDF, read its terms and send them with `lease_import_request`. Nothing is saved until the named approver approves it in Manage › Read contracts › To approve, or with `lease_import_decide` and `confirm: true` after they explicitly agree. The person who sent it cannot approve it. `lease_imports_list` shows what is waiting. To write a new Czech lease instead, use `lease_draft`.
+
 ## Failure handling
 
 - Tool denied — quote the denial from session; suggest switching org or asking an admin to upgrade the role.

@@ -259,6 +259,24 @@ const main = async () => {
     }
   }
 
+  const versions = {
+    "server.json": serverCard?.version,
+    ...Object.fromEntries(
+      await Promise.all(
+        [".cursor-plugin", ".claude-plugin"].map(async (folder) => {
+          const file = path.join("plugins", "rentstag", folder, "plugin.json")
+          const manifest = await readJsonFile(path.join(repoRoot, file), file)
+          return [file, manifest?.version]
+        }),
+      ),
+    ),
+  }
+  if (new Set(Object.values(versions)).size !== 1) {
+    addError(
+      `Plugin manifests and server.json must carry the same version: ${JSON.stringify(versions)}`,
+    )
+  }
+
   for (const requiredFile of ["README.md", "LICENSE", "CHANGELOG.md"]) {
     if (!(await pathExists(path.join(repoRoot, requiredFile)))) {
       addError(`Missing ${requiredFile} at the repository root.`)

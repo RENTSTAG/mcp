@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.5.0
+
+Skills: drop three tools the server no longer lists, add `rentstag-leak-check-review`, lease PDFs through approval (`lease_import_decide` needs `confirm: true`), every change to portfolio data needs an explicit yes. README: full tool list and read-only and destructive hints. Plugin version 1.5.0.
+
 ## 1.4.0
 
 README: limits and admin tools (`mcp_usage_get`, `get_change_history` with `contractId`, newest first, up to 5 years, and how each change was made). Troubleshoot skill: limit message and admin tools. Plugin version 1.4.0.
