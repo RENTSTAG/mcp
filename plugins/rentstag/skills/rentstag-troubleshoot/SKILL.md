@@ -23,7 +23,8 @@ If a tool is denied, tell the user and stop. Do not retry with another write too
 | Rent charged 12 times (monthly rent as one-off payments) | Wrong tool — should be recurring | Use `rent_setup_recurring`; never loop `payments_upsert` for monthly rent |
 | Viewer cannot write | Expected — `org_viewer` has `company:content:read` only | User needs `org_member`+ for upserts and `import_commit` |
 | OAuth 401 on MCP | Sign-in expired, or AuthKit resource mismatch | Sign in again. Staff: check `WORKOS_AUTHKIT_ISSUER`, `MCP_RESOURCE_URL`, `WORKOS_CLIENT_ID` exist — never print values |
-| Financial statement tools fail or data looks wrong | Scope or contract id | `search_contract_financial_statement`, `get_contract_overview`; confirm company scope |
+| Financial statement tools fail or data looks wrong | Scope or contract id | `summaries_list`, then `summaries_get` with the `contractId`; confirm company scope |
+| A write says it "requires confirm=true" | The user has not agreed to this change yet | Show what will change, get an explicit yes, then call again with `confirm: true`. This applies to every change to portfolio data, including `lease_import_decide` |
 | Import rejected | Missing `confirm: true`, batch over limit, or viewer role | Max 40 buildings / 200 units per commit; member+ required |
 | Invalid status / room type | Guessed enum | `schema_describe` — allowed values are listed there |
 | "Rentstag MCP limit reached. Try again in N seconds." | Per-person or per-organisation limit hit; heavy tools count as several calls | Wait the stated seconds before any further call. Do not loop. An organisation admin can check usage with `mcp_usage_get` |

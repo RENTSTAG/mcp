@@ -23,9 +23,8 @@ Produce a clear, read-only summary of the user’s portfolio in the active compa
 | Rooms | `rooms_list` |
 | Tenants / clients | `clients_list` |
 | Contracts | `contracts_list` |
-| One-off payments | `payments_list` |
-| Contract detail | `get_contract_overview` |
-| Units on a contract | `list_contract_units` |
+| Charges and payments (pass `contractId` for one lease) | `payments_list` |
+| Financial statements on a lease | `summaries_list`, then `summaries_get` |
 
 Portfolio totals come from `metrics_get`. That is the same path as the Rentstag home screen. Do not invent occupancy or rent-per-m² by counting `units_list` rows.
 
