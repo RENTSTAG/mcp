@@ -2,7 +2,7 @@
 
 ## 1.6.0
 
-Skills and README: bank matching (`bank_match_suggestions`, `bank_transactions_match` with `confirm: true`) and maintenance tasks (`tasks_list`, `tasks_upsert`, `tasks_remove`). Plugin version 1.6.0.
+Skills and README: bank matching (`bank_match_suggestions`, `bank_transactions_match` and `bank_transactions_dismiss` with `confirm: true`) and maintenance tasks (`tasks_list`, `tasks_upsert`, `tasks_remove`). Plugin version 1.6.0.
 
 ## 1.5.0
 

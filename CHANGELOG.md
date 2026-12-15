@@ -2,7 +2,7 @@
 
 ## 1.6.0
 
-Document five tools that ship with the hosted server release from rentstag-app PR 244: `bank_match_suggestions` (incoming bank payments not yet matched, with up to three likely charges each, the same list as the match inbox in Manage), `bank_transactions_match` (match one bank payment to one charge, or split it across up to 12 charges of one contract; needs `confirm: true` and cannot be undone), and `tasks_list`, `tasks_upsert` and `tasks_remove` for maintenance tasks. Skills: export lists unmatched bank payments and tasks, troubleshoot routes "rent shows unpaid but the tenant paid" to bank matching, import can load tasks. Bump plugin and server card to 1.6.0.
+Document six tools that ship with the hosted server release from rentstag-app PR 244: `bank_match_suggestions` (incoming bank payments not yet matched, with up to three likely charges each, the same list as the match inbox in Manage), `bank_transactions_match` (match one bank payment to one charge, or split it across up to 12 charges of one contract; needs `confirm: true` and cannot be undone), `bank_transactions_dismiss` (set aside a payment from an uploaded statement that is not rent, so it leaves the inbox; needs `confirm: true`), and `tasks_list`, `tasks_upsert` and `tasks_remove` for maintenance tasks. Skills: export lists unmatched bank payments and tasks, troubleshoot routes "rent shows unpaid but the tenant paid" to bank matching and refunds or own transfers to `bank_transactions_dismiss`, import can load tasks. Bump plugin and server card to 1.6.0.
 
 ## 1.5.0
 

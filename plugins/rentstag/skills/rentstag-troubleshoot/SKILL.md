@@ -26,6 +26,7 @@ If a tool is denied, tell the user and stop. Do not retry with another write too
 | Financial statement tools fail or data looks wrong | Scope or contract id | `summaries_list`, then `summaries_get` with the `contractId`; confirm company scope |
 | A write says it "requires confirm=true" | The user has not agreed to this change yet | Show what will change, get an explicit yes, then call again with `confirm: true`. This applies to every change to portfolio data, including `lease_import_decide` |
 | Rent shows unpaid but the tenant paid | The bank payment is not matched to the charge yet | `bank_match_suggestions` lists unmatched incoming payments with likely charges. Show the payment and the charge, get an explicit yes, then `bank_transactions_match` with `confirm: true`. No tool undoes a match |
+| A refund or a transfer between own accounts sits in the match inbox | It is not rent | Show it, get an explicit yes, then `bank_transactions_dismiss` with `confirm: true`. Only payments from an uploaded statement (`canSetAside` true); bank-feed payments stay |
 | A repair or job is missing or looks stale | Task status or unit | `tasks_list` with `status` or `unitId` |
 | Import rejected | Missing `confirm: true`, batch over limit, or viewer role | Max 40 buildings / 200 units per commit; member+ required |
 | Invalid status / room type | Guessed enum | `schema_describe` — allowed values are listed there |
